@@ -1,0 +1,419 @@
+{
+ "unit": "EGP per sqm",
+ "segments": [
+  {
+   "region": "Cairo",
+   "type": "Apartment",
+   "median_ppsqm": 50000,
+   "listings": 4639
+  },
+  {
+   "region": "North Coast",
+   "type": "Chalet",
+   "median_ppsqm": 92476,
+   "listings": 2904
+  },
+  {
+   "region": "Giza",
+   "type": "Apartment",
+   "median_ppsqm": 38789,
+   "listings": 2209
+  },
+  {
+   "region": "Cairo",
+   "type": "Villa",
+   "median_ppsqm": 85017,
+   "listings": 1136
+  },
+  {
+   "region": "North Coast",
+   "type": "Villa",
+   "median_ppsqm": 121212,
+   "listings": 913
+  },
+  {
+   "region": "Giza",
+   "type": "Villa",
+   "median_ppsqm": 52917,
+   "listings": 869
+  },
+  {
+   "region": "Red Sea",
+   "type": "Apartment",
+   "median_ppsqm": 61000,
+   "listings": 564
+  },
+  {
+   "region": "Cairo",
+   "type": "Townhouse",
+   "median_ppsqm": 75431,
+   "listings": 509
+  },
+  {
+   "region": "Red Sea",
+   "type": "Chalet",
+   "median_ppsqm": 104855,
+   "listings": 484
+  },
+  {
+   "region": "Suez",
+   "type": "Chalet",
+   "median_ppsqm": 51627,
+   "listings": 428
+  },
+  {
+   "region": "Alexandria",
+   "type": "Apartment",
+   "median_ppsqm": 35152,
+   "listings": 353
+  },
+  {
+   "region": "Giza",
+   "type": "Townhouse",
+   "median_ppsqm": 56986,
+   "listings": 339
+  },
+  {
+   "region": "North Coast",
+   "type": "Townhouse",
+   "median_ppsqm": 106923,
+   "listings": 329
+  },
+  {
+   "region": "Cairo",
+   "type": "Duplex",
+   "median_ppsqm": 48575,
+   "listings": 286
+  },
+  {
+   "region": "Cairo",
+   "type": "Twin House",
+   "median_ppsqm": 77966,
+   "listings": 267
+  },
+  {
+   "region": "North Coast",
+   "type": "Twin House",
+   "median_ppsqm": 115625,
+   "listings": 261
+  },
+  {
+   "region": "Red Sea",
+   "type": "Villa",
+   "median_ppsqm": 100625,
+   "listings": 251
+  },
+  {
+   "region": "North Coast",
+   "type": "Apartment",
+   "median_ppsqm": 69139,
+   "listings": 241
+  },
+  {
+   "region": "Cairo",
+   "type": "iVilla",
+   "median_ppsqm": 50000,
+   "listings": 211
+  },
+  {
+   "region": "Cairo",
+   "type": "Penthouse",
+   "median_ppsqm": 62921,
+   "listings": 209
+  },
+  {
+   "region": "Giza",
+   "type": "Twin House",
+   "median_ppsqm": 53314,
+   "listings": 149
+  },
+  {
+   "region": "North Coast",
+   "type": "Penthouse",
+   "median_ppsqm": 90909,
+   "listings": 140
+  },
+  {
+   "region": "Giza",
+   "type": "Penthouse",
+   "median_ppsqm": 49953,
+   "listings": 137
+  },
+  {
+   "region": "Giza",
+   "type": "Duplex",
+   "median_ppsqm": 43667,
+   "listings": 132
+  },
+  {
+   "region": "North Coast",
+   "type": "Duplex",
+   "median_ppsqm": 91268,
+   "listings": 96
+  },
+  {
+   "region": "Red Sea",
+   "type": "Duplex",
+   "median_ppsqm": 90282,
+   "listings": 68
+  },
+  {
+   "region": "Red Sea",
+   "type": "Twin House",
+   "median_ppsqm": 95000,
+   "listings": 61
+  },
+  {
+   "region": "Red Sea",
+   "type": "Penthouse",
+   "median_ppsqm": 89049,
+   "listings": 52
+  },
+  {
+   "region": "Suez",
+   "type": "Villa",
+   "median_ppsqm": 43513,
+   "listings": 50
+  },
+  {
+   "region": "Red Sea",
+   "type": "Townhouse",
+   "median_ppsqm": 142857,
+   "listings": 49
+  },
+  {
+   "region": "Giza",
+   "type": "iVilla",
+   "median_ppsqm": 41309,
+   "listings": 46
+  },
+  {
+   "region": "Qalyubia",
+   "type": "Apartment",
+   "median_ppsqm": 22764,
+   "listings": 46
+  },
+  {
+   "region": "North Coast",
+   "type": "Hotel Apartment",
+   "median_ppsqm": 165365,
+   "listings": 42
+  },
+  {
+   "region": "Cairo",
+   "type": "Hotel Apartment",
+   "median_ppsqm": 130569,
+   "listings": 38
+  },
+  {
+   "region": "Suez",
+   "type": "Twin House",
+   "median_ppsqm": 78571,
+   "listings": 37
+  },
+  {
+   "region": "North Coast",
+   "type": "Cabin",
+   "median_ppsqm": 252222,
+   "listings": 26
+  },
+  {
+   "region": "South Sinai",
+   "type": "Chalet",
+   "median_ppsqm": 50025,
+   "listings": 23
+  },
+  {
+   "region": "Alexandria",
+   "type": "Villa",
+   "median_ppsqm": 60164,
+   "listings": 16
+  },
+  {
+   "region": "Suez",
+   "type": "Penthouse",
+   "median_ppsqm": 58571,
+   "listings": 13
+  },
+  {
+   "region": "Red Sea",
+   "type": "Hotel Apartment",
+   "median_ppsqm": 54500,
+   "listings": 11
+  },
+  {
+   "region": "Suez",
+   "type": "Townhouse",
+   "median_ppsqm": 105432,
+   "listings": 10
+  },
+  {
+   "region": "Suez",
+   "type": "Duplex",
+   "median_ppsqm": 33628,
+   "listings": 9
+  },
+  {
+   "region": "Cairo",
+   "type": "Chalet",
+   "median_ppsqm": 68048,
+   "listings": 8
+  },
+  {
+   "region": "Dakahlia",
+   "type": "Apartment",
+   "median_ppsqm": 18000,
+   "listings": 8
+  },
+  {
+   "region": "Giza",
+   "type": "Chalet",
+   "median_ppsqm": 72648,
+   "listings": 8
+  },
+  {
+   "region": "Suez",
+   "type": "Apartment",
+   "median_ppsqm": 73462,
+   "listings": 8
+  },
+  {
+   "region": "Red Sea",
+   "type": "Cabin",
+   "median_ppsqm": 181690,
+   "listings": 7
+  },
+  {
+   "region": "Alexandria",
+   "type": "Duplex",
+   "median_ppsqm": 28686,
+   "listings": 6
+  },
+  {
+   "region": "Giza",
+   "type": "Hotel Apartment",
+   "median_ppsqm": 97887,
+   "listings": 6
+  },
+  {
+   "region": "Matrouh",
+   "type": "Apartment",
+   "median_ppsqm": 35003,
+   "listings": 4
+  },
+  {
+   "region": "Qalyubia",
+   "type": "Villa",
+   "median_ppsqm": 31667,
+   "listings": 4
+  },
+  {
+   "region": "Alexandria",
+   "type": "Twin House",
+   "median_ppsqm": 91429,
+   "listings": 3
+  },
+  {
+   "region": "Asyut",
+   "type": "Apartment",
+   "median_ppsqm": 17312,
+   "listings": 3
+  },
+  {
+   "region": "Alexandria",
+   "type": "Townhouse",
+   "median_ppsqm": 76167,
+   "listings": 2
+  },
+  {
+   "region": "Matrouh",
+   "type": "Chalet",
+   "median_ppsqm": 29722,
+   "listings": 2
+  },
+  {
+   "region": "North Coast",
+   "type": "iVilla",
+   "median_ppsqm": 102857,
+   "listings": 2
+  },
+  {
+   "region": "Qalyubia",
+   "type": "Duplex",
+   "median_ppsqm": 22391,
+   "listings": 2
+  },
+  {
+   "region": "Suez",
+   "type": "Cabin",
+   "median_ppsqm": 152355,
+   "listings": 2
+  },
+  {
+   "region": "Aswan",
+   "type": "Apartment",
+   "median_ppsqm": 19500,
+   "listings": 1
+  },
+  {
+   "region": "Damietta",
+   "type": "Apartment",
+   "median_ppsqm": 30628,
+   "listings": 1
+  },
+  {
+   "region": "Damietta",
+   "type": "Duplex",
+   "median_ppsqm": 14970,
+   "listings": 1
+  },
+  {
+   "region": "Damietta",
+   "type": "Hotel Apartment",
+   "median_ppsqm": 45000,
+   "listings": 1
+  },
+  {
+   "region": "Kafr El Sheikh",
+   "type": "Apartment",
+   "median_ppsqm": 52632,
+   "listings": 1
+  },
+  {
+   "region": "Luxor",
+   "type": "Apartment",
+   "median_ppsqm": 52188,
+   "listings": 1
+  },
+  {
+   "region": "Qalyubia",
+   "type": "Chalet",
+   "median_ppsqm": 150000,
+   "listings": 1
+  },
+  {
+   "region": "Qalyubia",
+   "type": "Townhouse",
+   "median_ppsqm": 39216,
+   "listings": 1
+  },
+  {
+   "region": "Red Sea",
+   "type": "iVilla",
+   "median_ppsqm": 166667,
+   "listings": 1
+  },
+  {
+   "region": "Sharqia",
+   "type": "Apartment",
+   "median_ppsqm": 19643,
+   "listings": 1
+  },
+  {
+   "region": "South Sinai",
+   "type": "Villa",
+   "median_ppsqm": 55172,
+   "listings": 1
+  }
+ ]
+}

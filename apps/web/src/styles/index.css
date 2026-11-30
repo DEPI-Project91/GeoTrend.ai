@@ -1,0 +1,52 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+  }
+
+  aside,
+  nav,
+  button,
+  input,
+  select,
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-area {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    max-width: none !important;
+  }
+
+  .print-area *,
+  .print-area *::before,
+  .print-area *::after {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-area section,
+  .print-area table,
+  .print-area tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-area table {
+    width: 100% !important;
+  }
+}

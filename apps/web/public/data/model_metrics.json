@@ -1,0 +1,139 @@
+{
+ "primary_model": "Gradient Boosting",
+ "best_by_cv": "Random Forest",
+ "note": "Test-set results from the modeling notebook. Gradient Boosting is used in the web app because Random Forest is too large to run in a browser; the two are statistically tied.",
+ "models": [
+  {
+   "rank": 1,
+   "model": "Random Forest",
+   "type": "Machine learning",
+   "median_error_pct": 19.4,
+   "within_10_pct": 28,
+   "within_20_pct": 51,
+   "r2_log": 0.803,
+   "rmse_log": 0.367,
+   "mae_m_egp": 4.34,
+   "cv_rmse_log": 0.379
+  },
+  {
+   "rank": 2,
+   "model": "Gradient Boosting",
+   "type": "Machine learning",
+   "median_error_pct": 20.2,
+   "within_10_pct": 25,
+   "within_20_pct": 50,
+   "r2_log": 0.8,
+   "rmse_log": 0.37,
+   "mae_m_egp": 4.44,
+   "cv_rmse_log": 0.379
+  },
+  {
+   "rank": 3,
+   "model": "Linear Regression",
+   "type": "Machine learning",
+   "median_error_pct": 22.4,
+   "within_10_pct": 24,
+   "within_20_pct": 46,
+   "r2_log": 0.772,
+   "rmse_log": 0.395,
+   "mae_m_egp": 4.88,
+   "cv_rmse_log": 0.407
+  },
+  {
+   "rank": 4,
+   "model": "Ridge Regression",
+   "type": "Machine learning",
+   "median_error_pct": 22.5,
+   "within_10_pct": 24,
+   "within_20_pct": 46,
+   "r2_log": 0.772,
+   "rmse_log": 0.395,
+   "mae_m_egp": 4.88,
+   "cv_rmse_log": 0.407
+  },
+  {
+   "rank": 5,
+   "model": "Decision Tree",
+   "type": "Machine learning",
+   "median_error_pct": 27.1,
+   "within_10_pct": 22,
+   "within_20_pct": 38,
+   "r2_log": 0.7,
+   "rmse_log": 0.454,
+   "mae_m_egp": 5.47,
+   "cv_rmse_log": 0.459
+  },
+  {
+   "rank": 6,
+   "model": "Segment median x size",
+   "type": "Baseline",
+   "median_error_pct": 32.8,
+   "within_10_pct": 15,
+   "within_20_pct": 31,
+   "r2_log": 0.629,
+   "rmse_log": 0.505,
+   "mae_m_egp": 6.17,
+   "cv_rmse_log": 0.506
+  },
+  {
+   "rank": 7,
+   "model": "Global median",
+   "type": "Baseline",
+   "median_error_pct": 50.0,
+   "within_10_pct": 10,
+   "within_20_pct": 21,
+   "r2_log": -0.004,
+   "rmse_log": 0.83,
+   "mae_m_egp": 9.83,
+   "cv_rmse_log": 0.83
+  }
+ ],
+ "error_by_price_group": [
+  {
+   "group": "1 Cheapest",
+   "listings": 769,
+   "median_error_pct": 28.9,
+   "bias_pct": 27.2
+  },
+  {
+   "group": "2",
+   "listings": 739,
+   "median_error_pct": 16.6,
+   "bias_pct": 3.9
+  },
+  {
+   "group": "3",
+   "listings": 766,
+   "median_error_pct": 17.1,
+   "bias_pct": -4.1
+  },
+  {
+   "group": "4",
+   "listings": 731,
+   "median_error_pct": 17.5,
+   "bias_pct": -9.6
+  },
+  {
+   "group": "5 Priciest",
+   "listings": 752,
+   "median_error_pct": 21.1,
+   "bias_pct": -15.9
+  }
+ ],
+ "prediction_interval": {
+  "coverage": 0.8,
+  "lower_factor": 0.622,
+  "upper_factor": 1.555
+ },
+ "dataset": {
+  "source": "Property Finder Egypt (propertyfinder.eg), via Kaggle",
+  "collection_date": "2025-09-02",
+  "raw_rows": 19924,
+  "clean_rows": 18739,
+  "train_rows": 14982,
+  "test_rows": 3757,
+  "unique_home_groups": 16230,
+  "split": "grouped (identical homes never appear in both train and test)",
+  "price_type": "asking prices, not sale prices"
+ }
+}

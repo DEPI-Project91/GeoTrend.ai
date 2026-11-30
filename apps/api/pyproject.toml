@@ -1,0 +1,45 @@
+[project]
+name = "geeoai-api"
+version = "0.1.0"
+description = "geeoai API"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy[asyncio]",
+    "alembic",
+    "asyncpg",
+    "pydantic-settings",
+    "email-validator",
+    "redis>=6.1.0",
+    "celery",
+    "argon2-cffi",
+    "pyjwt",
+    "python-multipart",
+    "jinja2",
+    "httpx",
+    "pytest",
+    "pytest-asyncio",
+    "aiosqlite",
+    "fakeredis",
+    "cryptography",
+    "boto3",
+]
+
+[project.scripts]
+promote-admin = "app.cli.promote_admin:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.modules.email" = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

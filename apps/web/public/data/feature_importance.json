@@ -1,0 +1,120 @@
+{
+ "method": "split_frequency",
+ "note": "Share of all tree splits (300 trees) that use each original feature. A simple importance proxy, not SHAP.",
+ "features": [
+  {
+   "feature": "compound",
+   "label": "Compound",
+   "splits": 2494,
+   "share": 0.2771
+  },
+  {
+   "feature": "log_size",
+   "label": "Size (sqm)",
+   "splits": 1808,
+   "share": 0.2009
+  },
+  {
+   "feature": "sub_area",
+   "label": "Sub area",
+   "splits": 948,
+   "share": 0.1053
+  },
+  {
+   "feature": "city",
+   "label": "City",
+   "splits": 653,
+   "share": 0.0726
+  },
+  {
+   "feature": "type",
+   "label": "Property type",
+   "splits": 496,
+   "share": 0.0551
+  },
+  {
+   "feature": "region",
+   "label": "Region",
+   "splits": 405,
+   "share": 0.045
+  },
+  {
+   "feature": "bathrooms_n",
+   "label": "Bathrooms",
+   "splits": 384,
+   "share": 0.0427
+  },
+  {
+   "feature": "bedrooms_n",
+   "label": "Bedrooms",
+   "splits": 305,
+   "share": 0.0339
+  },
+  {
+   "feature": "payment_method",
+   "label": "Payment method",
+   "splits": 251,
+   "share": 0.0279
+  },
+  {
+   "feature": "fully_finished",
+   "label": "Fully finished",
+   "splits": 241,
+   "share": 0.0268
+  },
+  {
+   "feature": "pool",
+   "label": "Pool",
+   "splits": 214,
+   "share": 0.0238
+  },
+  {
+   "feature": "maid_room",
+   "label": "Maid room",
+   "splits": 177,
+   "share": 0.0197
+  },
+  {
+   "feature": "ready_to_move",
+   "label": "Ready to move",
+   "splits": 171,
+   "share": 0.019
+  },
+  {
+   "feature": "garden",
+   "label": "Garden",
+   "splits": 164,
+   "share": 0.0182
+  },
+  {
+   "feature": "sea_view",
+   "label": "Sea view",
+   "splits": 117,
+   "share": 0.013
+  },
+  {
+   "feature": "furnished",
+   "label": "Furnished",
+   "splits": 61,
+   "share": 0.0068
+  },
+  {
+   "feature": "resale",
+   "label": "Resale",
+   "splits": 57,
+   "share": 0.0063
+  },
+  {
+   "feature": "semi_finished",
+   "label": "Semi finished",
+   "splits": 53,
+   "share": 0.0059
+  },
+  {
+   "feature": "is_studio",
+   "label": "Studio",
+   "splits": 1,
+   "share": 0.0001
+  }
+ ]
+}
