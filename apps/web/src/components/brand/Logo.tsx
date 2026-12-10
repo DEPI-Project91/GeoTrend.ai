@@ -1,8 +1,8 @@
 import { cn } from "@/components/ui/utils";
 
 export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
-  const src =
-    tone === "light" ? "/brand/logo-horizontal-dark.svg" : "/brand/logo-horizontal-light.svg";
+    const file = tone === "light" ? "logo-horizontal-dark.svg" : "logo-horizontal-light.svg";
+  const src = `${import.meta.env.BASE_URL}brand/${file}`;
 
   return (
     <img
