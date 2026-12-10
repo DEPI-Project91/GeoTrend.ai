@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import type { Role } from "@/types/user";
-import { findAccountByEmail, findAccountById, normalizeEmail } from "@/features/auth/accountStore";
-import { adminAccount, isAdminConfigured } from "@/features/auth/adminAccount";
-import { HIDDEN_ADMIN_ID, type AuthIdentity } from "@/features/auth/authService";
+import { fetchAccount } from "@/features/auth/accountStore";
+import type { AuthIdentity } from "@/features/auth/authService";
+import { supabase } from "@/lib/supabase";
 
 export const SESSION_STORAGE_KEY = "geotrend.session.v1";
 const ROLES: readonly Role[] = ["investor", "broker", "analyst", "admin"];
@@ -20,6 +20,7 @@ interface AuthState {
   signOut: () => void;
   updateSessionName: (name: string) => void;
   revalidateSession: () => void;
+  refreshFromServer: () => Promise<void>;
 }
 
 function isSession(value: unknown): value is AuthSession {
@@ -40,25 +41,7 @@ function readStoredSession(): AuthSession | null {
     const parsed: unknown = JSON.parse(raw);
     if (!isSession(parsed)) return null;
 
-    const account = findAccountById(parsed.id) ?? findAccountByEmail(parsed.email);
-    if (account) {
-      return { id: account.id, role: account.role, name: account.name, email: account.email };
-    }
-
-    if (
-      parsed.role === "admin" &&
-      isAdminConfigured() &&
-      normalizeEmail(parsed.email) === normalizeEmail(adminAccount.email)
-    ) {
-      return {
-        id: HIDDEN_ADMIN_ID,
-        role: "admin",
-        name: "Administrator",
-        email: normalizeEmail(adminAccount.email),
-      };
-    }
-
-    return null;
+    return parsed;
   } catch {
     return null;
   }
@@ -73,7 +56,7 @@ function writeStoredSession(session: AuthSession | null): void {
   }
 }
 
-// This is a browser-only demo: session and account data are client-side and not real security.
+// The cached session only drives the UI; Supabase row level security guards the data.
 export const useAuthStore = create<AuthState>((set) => ({
   session: readStoredSession(),
   signIn: (identity) => {
@@ -87,6 +70,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ session });
   },
   signOut: () => {
+    void supabase.auth.signOut({ scope: "local" });
     writeStoredSession(null);
     set({ session: null });
   },
@@ -98,4 +82,17 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ session });
   },
   revalidateSession: () => set({ session: readStoredSession() }),
+  refreshFromServer: async () => {
+    if (!useAuthStore.getState().session) return;
+    try {
+      const { data } = await supabase.auth.getSession();
+      const account = data.session ? await fetchAccount(data.session.user.id) : null;
+      if (account) useAuthStore.getState().signIn(account);
+      else useAuthStore.getState().signOut();
+    } catch {
+      return;
+    }
+  },
 }));
+
+void useAuthStore.getState().refreshFromServer();

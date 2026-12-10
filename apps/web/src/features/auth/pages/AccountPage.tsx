@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { FormBanner } from "@/components/feedback/FormBanner";
 import { Button } from "@/components/ui/button";
@@ -9,10 +9,10 @@ import { PasswordInput } from "@/features/auth/components/PasswordInput";
 import { PasswordStrength } from "@/features/auth/components/PasswordStrength";
 import {
   changeAccountPassword,
-  deleteAccount,
-  findAccountById,
+  deleteOwnAccount,
+  fetchAccount,
   updateAccountName,
-  type StoredAccount,
+  type Account,
 } from "@/features/auth/accountStore";
 import { passwordStrength } from "@/features/auth/passwordRules";
 import { useAuthStore } from "@/store/auth";
@@ -22,47 +22,46 @@ export function AccountPage() {
   const session = useAuthStore((state) => state.session);
   const signOut = useAuthStore((state) => state.signOut);
   const updateSessionName = useAuthStore((state) => state.updateSessionName);
-  const [account, setAccount] = useState<StoredAccount | null>(() =>
-    session ? findAccountById(session.id) : null,
-  );
-  const [name, setName] = useState(account?.name ?? session?.name ?? "");
+  const [account, setAccount] = useState<Account | null>(null);
+  const [name, setName] = useState(session?.name ?? "");
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  function onNameSubmit(event: FormEvent) {
+  const sessionId = session?.id;
+  useEffect(() => {
+    if (!sessionId) return;
+    fetchAccount(sessionId).then(setAccount).catch(() => setError("Could not load your account."));
+  }, [sessionId]);
+
+  async function onNameSubmit(event: FormEvent) {
     event.preventDefault();
     setMessage("");
     setError("");
-    if (!session || !account) return;
-    const updated = updateAccountName(account.id, name);
-    if (!updated) {
-      setError("Account could not be updated.");
-      return;
+    if (!account) return;
+    try {
+      const updated = await updateAccountName(account.id, name);
+      setAccount(updated);
+      updateSessionName(updated.name);
+      logActivity("change name", "Account name updated");
+      setMessage("Name updated.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Account could not be updated.");
     }
-    setAccount(updated);
-    updateSessionName(updated.name);
-    logActivity("change name", "Account name updated");
-    setMessage("Name updated.");
   }
 
   async function onPasswordSubmit(event: FormEvent) {
     event.preventDefault();
     setMessage("");
     setError("");
-    if (!session || !account) return;
+    if (!account) return;
     if (!passwordStrength(newPassword).valid) {
       setError("Password does not meet all requirements.");
       return;
     }
     try {
-      const updated = await changeAccountPassword(account.id, currentPassword, newPassword);
-      if (!updated) {
-        setError("Account could not be updated.");
-        return;
-      }
-      setAccount(updated);
+      await changeAccountPassword(account.email, currentPassword, newPassword);
       setCurrentPassword("");
       setNewPassword("");
       logActivity("change password", "Account password updated");
@@ -72,10 +71,15 @@ export function AccountPage() {
     }
   }
 
-  function onDelete() {
-    if (!session || !account) return;
-    if (!window.confirm("Delete this account from this browser? This cannot be undone.")) return;
-    deleteAccount(account.id);
+  async function onDelete() {
+    if (!account) return;
+    if (!window.confirm("Delete this account? This cannot be undone.")) return;
+    try {
+      await deleteOwnAccount();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Account could not be deleted.");
+      return;
+    }
     logActivity("delete account", "Own account deleted");
     signOut();
     navigate("/login", { replace: true });
@@ -91,14 +95,14 @@ export function AccountPage() {
       <header>
         <p className="text-xs font-medium tracking-[0.14em] text-primary">WORKSPACE</p>
         <h1 className="mt-3 text-[28px] font-semibold leading-tight tracking-tight lg:text-[40px]">Account</h1>
-        <p className="mt-3 text-sm text-muted-foreground">Manage the account stored in this browser.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Manage your account.</p>
       </header>
 
       <div className="mt-8 space-y-6">
         {message ? <FormBanner variant="success" title={message} /> : null}
         {error ? <FormBanner variant="error" title={error} /> : null}
         {!account ? (
-          <FormBanner variant="info" title="No local account is available to edit in this browser." />
+          <FormBanner variant="info" title="Account details are not loaded yet." />
         ) : null}
 
         <section className="rounded-xl border bg-white p-6">
@@ -152,7 +156,7 @@ export function AccountPage() {
 
         <section className="rounded-xl border bg-white p-6">
           <h2 className="text-lg font-semibold">Session</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Sign out here or delete this account from this browser.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Sign out here or delete your account.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button variant="outline" onClick={onSignOut}>Sign out</Button>
             <Button variant="destructive" onClick={onDelete} disabled={!account}>Delete my account</Button>

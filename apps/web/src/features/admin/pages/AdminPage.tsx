@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Bar,
@@ -24,11 +24,10 @@ import { clearActivityLog, logActivity } from "@/features/activity/log";
 import { useActivityLog } from "@/features/activity/useActivityLog";
 import {
   deleteAccount,
-  readAccounts,
+  fetchAccounts,
   setAccountRole,
-  subscribeAccounts,
+  type Account,
   type LocalAccountRole,
-  type StoredAccount,
 } from "@/features/auth/accountStore";
 import { useCan } from "@/features/auth/permissions";
 import { formatDate, formatInteger, formatPercent } from "@/features/prediction/format";
@@ -80,28 +79,39 @@ function ChartSkeleton() {
   return <Skeleton className="h-[320px] w-full rounded-xl" />;
 }
 
-function useAccounts(): StoredAccount[] {
-  const [accounts, setAccounts] = useState(readAccounts);
-  useEffect(() => subscribeAccounts(() => setAccounts(readAccounts())), []);
-  return accounts;
-}
-
 function formatCreatedAt(value: string): string {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString();
 }
 
 function UsersTable() {
-  const accounts = useAccounts();
+  const query = useQuery({ queryKey: ["accounts"], queryFn: fetchAccounts, refetchInterval: 15000 });
+  const accounts = query.data ?? [];
+  const [error, setError] = useState("");
 
-  function onChangeRole(account: StoredAccount, role: LocalAccountRole) {
-    const updated = setAccountRole(account.id, role);
-    if (updated) logActivity("change role", `${account.email}: ${account.role} → ${updated.role}`);
+  async function run(action: () => Promise<void>) {
+    setError("");
+    try {
+      await action();
+      await query.refetch();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "The change could not be saved.");
+    }
   }
 
-  function onDelete(account: StoredAccount) {
-    if (!window.confirm(`Delete ${account.name} (${account.email}) from this browser?`)) return;
-    if (deleteAccount(account.id)) logActivity("delete account", account.email);
+  function onChangeRole(account: Account, role: LocalAccountRole) {
+    void run(async () => {
+      await setAccountRole(account.id, role);
+      logActivity("change role", `${account.email}: ${account.role} → ${role}`);
+    });
+  }
+
+  function onDelete(account: Account) {
+    if (!window.confirm(`Delete ${account.name} (${account.email})?`)) return;
+    void run(async () => {
+      await deleteAccount(account.id);
+      logActivity("delete account", account.email);
+    });
   }
 
   return (
@@ -109,11 +119,12 @@ function UsersTable() {
       <div className="mb-4">
         <h2 className="text-lg font-semibold">Users</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Accounts stored in this browser only. The hidden administrator account is not listed.
+          All registered accounts from every device.
         </p>
       </div>
+      {error || query.isError ? <FormBanner variant="error" title={error || "Could not load accounts."} /> : null}
       {accounts.length === 0 ? (
-        <EmptyState message="No accounts have been created in this browser yet." />
+        <EmptyState message="No accounts to show." />
       ) : (
         <div className="overflow-x-auto">
           <Table>
@@ -123,6 +134,7 @@ function UsersTable() {
                 <TableHead>Email</TableHead>
                 <TableHead>Role</TableHead>
                 <TableHead>Created</TableHead>
+                <TableHead>Last login</TableHead>
                 <TableHead className="text-end">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -137,7 +149,11 @@ function UsersTable() {
                   <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
                     {formatCreatedAt(account.createdAt)}
                   </TableCell>
+                  <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
+                    {account.lastLogin ? new Date(account.lastLogin).toLocaleString() : "—"}
+                  </TableCell>
                   <TableCell>
+                    {account.role === "admin" ? null : (
                     <div className="flex items-center justify-end gap-2">
                       <select
                         aria-label={`Change role for ${account.name}`}
@@ -153,6 +169,7 @@ function UsersTable() {
                         Delete
                       </Button>
                     </div>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}

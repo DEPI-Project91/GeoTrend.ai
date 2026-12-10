@@ -32,7 +32,7 @@ export function LoginPage() {
     if (busy || blocked) return;
     setInvalid(false);
     setBusy(true);
-    const identity = await authenticate(email, password);
+    const identity = await authenticate(email, password).catch(() => null);
     if (!identity) {
       setInvalid(true);
       setBlockRemaining(recordFailedLogin());

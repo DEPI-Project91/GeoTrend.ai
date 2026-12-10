@@ -50,14 +50,8 @@ export function RegisterPage() {
           Create account
         </span>
         <h1 className="mt-5 text-[28px] font-semibold leading-tight tracking-tight lg:text-[40px]">Start exploring</h1>
-        <p className="mt-3 text-base text-muted-foreground">Accounts start with investor access in this browser.</p>
+        <p className="mt-3 text-base text-muted-foreground">Accounts start with investor access.</p>
       </header>
-
-      <FormBanner
-        variant="warning"
-        title="Demo: your account is stored only in this browser. Do not reuse a real password."
-        className="mt-6"
-      />
 
       <form onSubmit={onSubmit} className="mt-6 space-y-5">
         {error ? <FormBanner variant="error" title={error} /> : null}
@@ -110,7 +104,7 @@ export function RegisterPage() {
             aria-label="I agree to the terms"
           />
           <Label htmlFor="terms" className="cursor-pointer text-sm font-normal leading-relaxed">
-            I agree to the terms of this local demo.
+            I agree to the terms of this demo.
           </Label>
         </div>
 
