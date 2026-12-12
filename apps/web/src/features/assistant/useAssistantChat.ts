@@ -60,7 +60,6 @@ export function useAssistantChat() {
     setLoading(true);
     setError(null);
     try {
-      ر
       const intent = intentFromReply(reply);
       if (intent) logActivity("assistant", intent);
       const nextInput = inputFromReply(reply);
