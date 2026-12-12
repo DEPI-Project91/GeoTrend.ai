@@ -60,11 +60,7 @@ export function useAssistantChat() {
     setLoading(true);
     setError(null);
     try {
-      const reply = await provider.reply(nextMessages, context);
-      setMessages((current) => [
-        ...current,
-        { role: "assistant", text: reply.text, sources: reply.sources, chips: reply.chips },
-      ]);
+      ر
       const intent = intentFromReply(reply);
       if (intent) logActivity("assistant", intent);
       const nextInput = inputFromReply(reply);
