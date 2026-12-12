@@ -1,3 +1,4 @@
+import { supabase } from "@/lib/supabase";
 import { useMemo, useState } from "react";
 import { logActivity } from "@/features/activity/log";
 import { detectLanguage } from "./nlu";
