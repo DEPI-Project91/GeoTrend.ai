@@ -59,16 +59,20 @@ export function useAssistantChat() {
     setMessages((current) => [...current, { role: "user", text: trimmed }]);
     setLoading(true);
     setError(null);
-    try {
-      const intent = intentFromReply(reply);
-      if (intent) logActivity("assistant", intent);
-      const nextInput = inputFromReply(reply);
-      setContext((current) => ({
+         const reply = await provider.reply(nextMessages, context);
+      let answerText = reply.text;
+      // لو البوت بيسأل عن معلومة ناقصة، سيب سؤاله زي ما هو
+      if (detectLanguage(trimmed) === "ar" && !slotFromReply(reply)) {
+        const { data, error: aiError } = await supabase.functions.invoke("chat", {
+          body: { question: trimmed, data: { draft: reply.text, sources: reply.sources } },
+        });
+        if (aiError) console.warn("Gemini error:", aiError);
+        else if (data?.answer) answerText = data.answer;
+      }
+      setMessages((current) => [
         ...current,
-        language: detectLanguage(trimmed),
-        pendingSlot: slotFromReply(reply),
-        lastInput: nextInput ?? current.lastInput,
-      }));
+        { role: "assistant", text: answerText, sources: reply.sources, chips: reply.chips },
+      ]);
       setLastReply(reply);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Assistant unavailable.");
