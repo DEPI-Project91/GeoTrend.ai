@@ -59,7 +59,8 @@ export function useAssistantChat() {
     setMessages((current) => [...current, { role: "user", text: trimmed }]);
     setLoading(true);
     setError(null);
-         const reply = await provider.reply(nextMessages, context);
+    try {
+      const reply = await provider.reply(nextMessages, context);
       let answerText = reply.text;
       // لو البوت بيسأل عن معلومة ناقصة، سيب سؤاله زي ما هو
       if (detectLanguage(trimmed) === "ar" && !slotFromReply(reply)) {
@@ -73,6 +74,15 @@ export function useAssistantChat() {
         ...current,
         { role: "assistant", text: answerText, sources: reply.sources, chips: reply.chips },
       ]);
+      const intent = intentFromReply(reply);
+      if (intent) logActivity("assistant", intent);
+      const nextInput = inputFromReply(reply);
+      setContext((current) => ({
+        ...current,
+        language: detectLanguage(trimmed),
+        pendingSlot: slotFromReply(reply),
+        lastInput: nextInput ?? current.lastInput,
+      }));
       setLastReply(reply);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Assistant unavailable.");
